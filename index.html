@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Bookmarks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>My Bookmarks</h1>
+    <p class="sub">Save, organize, and open your favorite links — stored locally in your browser.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <form id="bookmark-form" class="form">
+        <input type="hidden" id="bookmark-id" />
+        <div class="row">
+          <input id="title" type="text" placeholder="Title (e.g., MDN Web Docs)" required />
+          <input id="url" type="url" placeholder="URL (https://example.com)" required />
+        </div>
+        <div class="row actions">
+          <button id="save-btn" class="btn primary">Add Bookmark</button>
+          <button id="cancel-edit" type="button" class="btn" style="display:none">Cancel</button>
+          <input id="search" type="search" placeholder="Search bookmarks..." />
+        </div>
+      </form>
+
+      <div class="tools">
+        <button id="export" class="btn">Export JSON</button>
+        <label class="btn upload">
+          Import
+          <input id="import-file" type="file" accept="application/json" style="display:none" />
+        </label>
+        <button id="clear-all" class="btn danger">Clear All</button>
+      </div>
+    </section>
+
+    <section id="bookmarks" class="grid" aria-live="polite"></section>
+
+    <footer class="footer">
+      <small>Bookmarks stored locally in this browser (localStorage). Works offline after first load.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

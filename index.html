@@ -2,45 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Save, search, and organize bookmarks in separate local account workspaces per email, with JSON backup and restore." />
   <title>Personal Bookmarks</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M9 6h14a1 1 0 0 1 1 1v19l-8-5-8 5V7a1 1 0 0 1 1-1z' fill='%236ee7b7'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <h1>My Bookmarks</h1>
-    <p class="sub">Save, organize, and open your favorite links — stored locally in your browser.</p>
+    <p class="sub">Save, organize, and open your favorite links in isolated per-email workspaces inside this browser.</p>
   </header>
 
   <main class="container">
+    <section class="account-bar" aria-label="Account workspace">
+      <div class="account-summary">
+        <div>
+          <span class="account-label">Active account</span>
+          <strong id="active-account-label" class="account-name">Default (Local)</strong>
+        </div>
+        <span id="bookmark-count" class="count-pill">0 bookmarks</span>
+      </div>
+
+      <form id="account-form" class="account-controls" novalidate>
+        <input
+          id="account-email"
+          type="email"
+          placeholder="Open or create email workspace (e.g., alice@example.com)"
+          autocomplete="email"
+          aria-label="Account email"
+        />
+        <button id="open-account-btn" type="submit" class="btn primary">Open Account</button>
+        <select id="account-select" aria-label="Switch saved account"></select>
+        <button id="remove-account-btn" type="button" class="btn danger" style="display:none">Remove</button>
+      </form>
+      <p id="account-hint" class="account-hint">
+        Each email has its own separate bookmark list in this browser. No password or server is used — switching devices or clearing browser data requires Export/Import JSON.
+      </p>
+    </section>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
     <section class="controls">
-      <form id="bookmark-form" class="form">
+      <form id="bookmark-form" class="form" novalidate>
         <input type="hidden" id="bookmark-id" />
         <div class="row">
           <input id="title" type="text" placeholder="Title (e.g., MDN Web Docs)" required />
-          <input id="url" type="url" placeholder="URL (https://example.com)" required />
+          <input id="url" type="text" inputmode="url" placeholder="URL (example.com or https://example.com)" required />
         </div>
         <div class="row actions">
-          <button id="save-btn" class="btn primary">Add Bookmark</button>
+          <button id="save-btn" type="submit" class="btn primary">Add Bookmark</button>
           <button id="cancel-edit" type="button" class="btn" style="display:none">Cancel</button>
-          <input id="search" type="search" placeholder="Search bookmarks..." />
+          <input id="search" type="search" placeholder="Search bookmarks..." aria-label="Search bookmarks" />
         </div>
       </form>
 
       <div class="tools">
-        <button id="export" class="btn">Export JSON</button>
+        <button id="export" type="button" class="btn">Export Account JSON</button>
+        <button id="export-all" type="button" class="btn">Export All Accounts</button>
         <label class="btn upload">
-          Import
-          <input id="import-file" type="file" accept="application/json" style="display:none" />
+          Import JSON
+          <input id="import-file" type="file" accept="application/json,.json" style="display:none" />
         </label>
-        <button id="clear-all" class="btn danger">Clear All</button>
+        <button id="clear-all" type="button" class="btn danger">Clear Account</button>
       </div>
     </section>
 
     <section id="bookmarks" class="grid" aria-live="polite"></section>
 
     <footer class="footer">
-      <small>Bookmarks stored locally in this browser (localStorage). Works offline after first load.</small>
+      <small id="storage-status" class="storage-status">Checking browser storage…</small>
+      <small class="storage-note">Stored locally in this browser (localStorage). Clearing site data or using private/incognito windows removes saved bookmarks unless exported or connected to a backend database.</small>
     </footer>
   </main>
 
